@@ -1,0 +1,13 @@
+mode strokes
+resolution 96 72
+optics 12
+active_spectral_channels 36
+relative_XYZ_L2_first_sweep 0.37053
+relative_XYZ_L2_fit 0.27295
+relative_XYZ_L2_retrace 0.269815
+input_W 0.0338218230383
+detector_W 0.0312467721677
+absorbed_W 0.000196681031749
+escaped_W 0.00237795552767
+truncated_W 4.1431111696e-07
+closure_error_W 2.06342788311e-14

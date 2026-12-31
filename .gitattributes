@@ -1,0 +1,15 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.md text eol=lf
+*.scene text eol=crlf
+*.txt text eol=crlf
+*.html text eol=crlf
+*.csv text eol=crlf
+*.png binary
+# Keep the publisher's CRLF files byte-for-byte so the CIE checksum holds.
+/CIE_xyz_1931_2deg.csv -text whitespace=cr-at-eol
+/CIE_xyz_1931_2deg.csv_metadata.json -text whitespace=cr-at-eol
+examples/** linguist-generated=true

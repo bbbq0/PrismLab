@@ -1,0 +1,13 @@
+mode panels
+resolution 96 72
+optics 52
+active_spectral_channels 156
+relative_XYZ_L2_first_sweep 0.225835
+relative_XYZ_L2_fit 0.128152
+relative_XYZ_L2_retrace 0.126433
+input_W 0.0872623137453
+detector_W 0.081318346387
+absorbed_W 0.000610899477354
+escaped_W 0.00532300822869
+truncated_W 1.00596524784e-05
+closure_error_W -1.72296809862e-13

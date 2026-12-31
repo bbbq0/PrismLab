@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrismLab · Inverse design</title>
+<style>
+:root{color-scheme:dark;--bg:#0d121a;--line:#2b3748;--panel:#141d2a;--text:#ecf2fa;--muted:#a7b7cc;--aqua:#71e4d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:30px 4% 48px}
+header,nav,.row,.tools,.channels,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,figcaption{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:650;letter-spacing:-.6px}
+.logo svg{vertical-align:middle;margin-right:9px}
+.logo span{font-size:14px;font-weight:400;letter-spacing:.2px;color:var(--muted);margin-left:16px}
+a{color:var(--aqua);text-underline-offset:4px;text-decoration-color:#327a77}
+a:hover{color:#fff}
+nav{font-size:14px;gap:20px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.9px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+h3{font-size:17px;font-weight:600}
+p,small,td:first-child{color:var(--muted)}
+small{font-size:13px}
+.intro{margin:22px 0 18px}
+.intro p{margin-top:5px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+figure img{display:block;width:100%;height:100%;min-height:90px;max-height:400px;object-fit:contain;image-rendering:pixelated}
+figure a{display:flex;align-items:center;flex:1}
+figcaption{padding:11px 14px;background:var(--panel);font-weight:600}
+figcaption small{font-weight:400}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 10px;gap:10px}
+.metric{border-left:2px solid #394e69;padding-left:14px}
+.metric:first-child{border-color:var(--aqua)}
+.metric:first-child strong{color:var(--aqua)}
+strong{display:block;font-size:25px;font-weight:550;letter-spacing:-.6px}
+section{border-top:1px solid var(--line);margin:26px 0 0;padding-top:22px}
+section>p{margin:6px 0 14px}
+button,select{font:inherit;color:var(--text);border:1px solid #425673;border-radius:6px;background:#1c2a3c;cursor:pointer;padding:5px 10px}
+button:hover,select:hover{background:#2c4058}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.tools{font-size:14px;gap:7px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,35%);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plan{background:#080e17;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#bench{display:block;width:100%;height:415px;user-select:none}
+#bench *{vector-effect:non-scaling-stroke}
+#bench .part{cursor:pointer;stroke:#77c6f3;fill:#194667;stroke-width:1}
+#bench .part:hover{fill:#376b92;stroke:white}
+#bench .selected{fill:#207465;stroke:var(--aqua);stroke-width:2}
+#bench .lamp{fill:#ffbf69;stroke:#122339;stroke-width:.75;pointer-events:none}
+#bench .lamp.off{fill:#596475}
+#bench .grid{stroke:#1c2b3e}
+#bench .axis{stroke:#456077;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;color:var(--muted);font-size:13px;padding:9px 12px}
+.key span:before{content:"";width:9px;height:9px;display:inline-block;border-radius:2px;background:#77c6f3;margin-right:6px}
+.key span:nth-child(2):before{background:#ffbf69;border-radius:50%}
+.key span:nth-child(3):before{background:var(--aqua)}
+#readout{background:var(--panel);padding:20px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;padding-left:6px}
+#readout table{margin:10px 0 16px}
+#readout td:first-child{min-width:88px}
+#readout td:last-child{overflow-wrap:anywhere}
+.channels{gap:7px;margin-top:10px}
+.channels div{flex:1;text-align:center;background:#0e1622;padding:6px 4px;border-radius:5px;font-size:14px}
+.channels small{display:block}
+.channels div:nth-child(1) small{color:#ffa0a4}
+.channels div:nth-child(2) small{color:#8ee5a8}
+.channels div:nth-child(3) small{color:#88bdff}
+details{margin-top:15px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--text);width:fit-content}
+details p{margin-top:8px}
+.flow{height:10px;display:flex;background:#354251;border-radius:5px;overflow:hidden;margin:15px 0}
+.stats{display:flex;flex-wrap:wrap;gap:16px 34px;margin-bottom:12px}
+.stats b{font-size:17px;font-weight:500;display:block}
+.stats small{display:block}
+@media(max-width:870px){.work{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.gallery{gap:7px}figcaption{gap:3px 10px}#bench{height:350px}}
+@media(max-width:580px){.gallery{grid-template-columns:1fr}main{padding-top:16px}.logo span{margin-left:6px}#bench{height:275px}.key{gap:9px}#readout{padding:12px}.tools{gap:5px}strong{font-size:21px}figure img{max-height:260px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true">
+<path d="M1 26 15 2 29 26Z" stroke="#d7efff" stroke-width="2" fill="#223c54"/>
+<path d="M0 17H18" stroke="white" stroke-width="2"/>
+<path d="M18 17L34 10" stroke="#ff818b" stroke-width="2"/>
+<path d="M18 17H34" stroke="#7bf3b6" stroke-width="2"/>
+<path d="M18 17L34 24" stroke="#80bfff" stroke-width="2"/>
+</svg>PrismLab<span>Inverse design</span></div>
+<nav><a href="layout.scene" download>Scene</a><a href="placements.csv" download>Placements CSV</a><a href="detector.csv" download>Detector CSV</a><a href="report.txt">Run log</a></nav>
+</header>
+<div class="intro">
+<h1 id="title"></h1>
+<p id="desc"></p>
+</div>
+
+<div class="gallery">
+<figure><figcaption>Target<small id="resolution"></small></figcaption><a href="target.png"><img src="target.png" alt="Resampled target"></a></figure>
+<figure><figcaption>Prediction<small>Independent retrace</small></figcaption><a href="prediction.png"><img src="prediction.png" alt="Light on the detector"></a></figure>
+<figure><figcaption>Absolute error<small>Linear RGB</small></figcaption><a href="error.png"><img src="error.png" alt="Absolute channel differences"></a></figure>
+</div>
+<div class="metrics" id="metrics"></div>
+<small>Lower error means a closer fit. The score is the norm of the XYZ residual divided by the target XYZ norm across all pixels.</small>
+<details id="baseline" hidden>
+<summary>Compare the initial positions and tilts</summary>
+<p>Each optic starts centered on its rail with zero extra tilt. The first comparison keeps the optimized source powers fixed. The second fits the powers again for the initial positions.</p>
+<div class="gallery" style="margin-top:12px">
+<figure><figcaption>Initial<small>Fixed powers</small></figcaption><a href="neutral.png"><img src="neutral.png" loading="lazy" alt="Initial layout with the optimized powers"></a></figure>
+<figure><figcaption>Initial<small>Refitted powers</small></figcaption><a href="baseline.png"><img src="baseline.png" loading="lazy" alt="Initial layout with refitted powers"></a></figure>
+<figure><figcaption>Optimized<small>Final powers</small></figcaption><a href="prediction.png"><img src="prediction.png" alt="Optimized layout"></a></figure>
+</div>
+<p><a href="neutral.scene" download>Initial scene with fixed powers</a> · <a href="baseline.scene" download>Initial scene with refitted powers</a> · <a href="rail.csv" download>Rail settings CSV</a></p>
+</details>
+<section>
+<div class="row">
+<h2>Placement plan</h2>
+<div class="tools">
+<label><input type="checkbox" id="rays" checked> Chief ray</label>
+<button id="back" aria-label="Previous optic">←</button>
+<select id="select" aria-label="Selected optic"></select>
+<button id="next" aria-label="Next optic">→</button>
+<button id="zoom">Isolate</button>
+</div>
+</div>
+<p id="instruction"></p>
+<div class="work">
+<div class="plan">
+<svg xmlns="http://www.w3.org/2000/svg" id="bench" role="group" aria-label="Plan view of the optical assembly"></svg>
+<div class="key"><span>Optic</span><span>Active source</span><span>Selection</span><small id="grid"></small></div>
+</div>
+<div id="readout" aria-live="polite"></div>
+</div>
+<details><summary>Coordinates and assembly assumptions</summary>
+<p>The detector lies at z = 0 with its origin at center. The plan shows +x right and +y down. Height above the detector is +z. The dashed lines cross at the origin. Blue shapes show the full projected silhouettes. Dots mark aperture centers. The arrow shows the projected launch direction and has no physical length.</p>
+<p>The gold line traces the central ray of the selected source’s highest-power channel, following branches that retain over half the launch power. The ring marks where this ray reaches z = 0. The detector prediction includes the other channels, aperture samples and weaker branches.</p>
+<p>All positions and dimensions use millimeters. Each optic rotates about the center of its local bounding box. The scene uses Rz(yaw) Ry(pitch) Rx(roll) in degrees. Local dimensions give the section width, section height and extrusion length. Each source combines collimated wavelength channels at one aperture. Powers are radiant output in milliwatts. The CSV stores watts with full precision.</p>
+<p>Allow space for mounts, beam shaping and alignment. Ideal source planes have no housing. Surface quality, manufacturing tolerances and detector response can change the result.</p>
+</details>
+</section>
+<section>
+<div class="row"><h2>Power balance</h2><small id="closure"></small></div>
+<div class="flow" id="flow"></div>
+<div class="stats" id="stats"></div>
+<small>Escaped rays miss the detector. The tracer reports remaining power at its depth and intensity limits as truncated.</small>
+<details><summary>How to read the images and scores</summary>
+<p>PrismLab interprets the input as sRGB over black, fits nonnegative source powers, reloads the saved layout and traces it again with denser aperture sampling. The score uses linear CIE XYZ values before display clipping. A black target with zero output has zero error by convention.</p>
+<p>The target sets the brightness scale. A reference white pixel has Y = 1, equivalent to 683 lux in this simulation. The detector file gives pixel centers, irradiance in W/m², illuminance in lux and CIE XYZ integrals per square meter. The error image uses absolute linear RGB differences. All PNG previews clip to the display range and apply sRGB encoding.</p>
+</details>
+</section>
+</main>
+<script>
+"use strict";
+const optics=[
+{name:'right',mat:'N-BK7',p:[98.54924002174812,-104.1227441837691,50.65069932482947],size:[21.30139864965895,21.30139864965895,128.5325991228828],angles:[46.39216776774265,0,90],rho:0.9399999999999999,outline:[[44.66946836015826,-67.50901914624004],[137.7370423131157,-156.1603345103929],[152.429011683338,-140.7364692212982],[59.36143773038056,-52.08515385714529],],chief:[[[91.09831269827824,-111.9448472946672,50.65069932482947],[91.20325533663697,-111.8346768283165,50.65069932482947]],[[91.20325533663697,-111.8346768283165,50.65069932482947],[98.54924002174812,-104.1227441837691,50.65069932482947]],[[98.54924002174812,-104.1227441837691,50.65069932482947],[98.54924002174812,-104.1227441837691,40]],[[98.54924002174812,-104.1227441837691,40],[98.54924002174812,-104.1227441837691,0]],]},
+{name:'right',mat:'N-BK7',p:[30.85483040340478,110.1922142370313,51.96728069032179],size:[23.93456138064357,23.93456138064357,150.1493775124529],angles:[164.9498876410071,0,90],rho:0.9399999999999999,outline:[[-0.1961383116984621,40.80012505664345],[22.91744576343002,34.58518662687914],[61.90579911850801,179.5843034174191],[38.79221504337953,185.7992418471835],],chief:[[[42.57671947007708,107.0403526047937,51.96728069032179],[42.41162244096902,107.0847450221491,51.96728069032179]],[[42.41162244096902,107.0847450221491,51.96728069032179],[30.85483040340478,110.1922142370313,51.96728069032179]],[[30.85483040340478,110.1922142370313,51.96728069032179],[30.85483040340478,110.1922142370313,40]],[[30.85483040340478,110.1922142370313,40],[30.85483040340478,110.1922142370313,0]],]},
+{name:'right',mat:'N-BK7',p:[-84.25389299154631,-28.71216415078379,51.83508207673367],size:[23.67016415346734,23.67016415346734,96.25565102916075],angles:[103.6317203035578,0,90],rho:0.9399999999999999,outline:[[-133.8152842204913,-28.55324286094138],[-128.2366957261206,-51.55663438181423],[-34.69250176260127,-28.8710854406262],[-40.27109025697197,-5.867693919753348],],chief:[[[-81.42475168368688,-40.37816985065503,51.83508207673367],[-81.46459874436096,-40.21385991122022,51.83508207673367]],[[-81.46459874436096,-40.21385991122022,51.83508207673367],[-84.25389299154631,-28.7121641507838,51.83508207673367]],[[-84.25389299154631,-28.7121641507838,51.83508207673367],[-84.25389299154631,-28.7121641507838,40]],[[-84.25389299154631,-28.7121641507838,40],[-84.25389299154631,-28.71216415078379,0]],]},
+{name:'right',mat:'N-BK7',p:[-166.203251422121,-50.51694169414986,52.35864987049354],size:[24.71729974098707,24.71729974098707,67.33156366963577],angles:[107.0147043669131,0,90],rho:0.9399999999999999,outline:[[-202.0118241018315,-48.55041790510184],[-194.7791190182163,-72.18583378168938],[-130.3946787424104,-52.48346548319789],[-137.6273838260256,-28.84804960661035],],chief:[[[-162.5352367011447,-62.50347403156212,52.35864987049354],[-162.5868988803134,-62.33464963244364,52.35864987049354]],[[-162.5868988803134,-62.33464963244364,52.35864987049354],[-166.203251422121,-50.51694169414986,52.35864987049354]],[[-166.203251422121,-50.51694169414986,52.35864987049354],[-166.203251422121,-50.51694169414986,40]],[[-166.203251422121,-50.51694169414986,40],[-166.203251422121,-50.51694169414986,0]],]},
+{name:'right',mat:'N-BK7',p:[-32.38129651799682,-128.3038101209968,52.30713477481186],size:[24.61426954962371,24.61426954962371,176.2308883377021],angles:[165.3391297580674,0,90],rho:0.9399999999999999,outline:[[-66.58950190095803,-210.4353859728969],[-42.7766525520335,-216.6651910538732],[1.826908864964395,-46.17223426909662],[-21.98594048396012,-39.94242918812033],],chief:[[[-20.30478006247081,-131.4632112692062,52.30713477481186],[-20.47487184353455,-131.4187126614849,52.30713477481186]],[[-20.47487184353455,-131.4187126614849,52.30713477481186],[-32.38129651799682,-128.3038101209968,52.30713477481186]],[[-32.38129651799682,-128.3038101209968,52.30713477481186],[-32.38129651799682,-128.3038101209968,40]],[[-32.38129651799682,-128.3038101209968,40],[-32.38129651799683,-128.3038101209968,0]],]},
+{name:'right',mat:'N-BK7',p:[127.64792692833,27.85708507144591,52.15837314737291],size:[24.31674629474583,24.31674629474583,139.0955977897842],angles:[104.8423796757124,0,90],rho:0.9399999999999999,outline:[[57.30614862662564,21.7943633997059],[63.53514613419512,-1.711034712509257],[197.9897052300343,33.91980674318592],[191.7607077224649,57.42520485540108],],chief:[[[130.8069185214545,15.93649031453679,52.15837314737291],[130.7624256821147,16.10438601533832,52.15837314737291]],[[130.7624256821147,16.10438601533832,52.15837314737291],[127.64792692833,27.85708507144591,52.15837314737291]],[[127.64792692833,27.85708507144591,52.15837314737291],[127.64792692833,27.85708507144591,40]],[[127.64792692833,27.85708507144591,40],[127.64792692833,27.85708507144591,0]],]},
+{name:'right',mat:'N-BK7',p:[39.46870575018693,-45.78908164985478,50.74245871501626],size:[21.48491743003251,21.48491743003251,33.76644918986102],angles:[43.13631572760642,0,90],rho:0.9399999999999999,outline:[[20.08594575774521,-40.81391260326991],[43.17329733048349,-65.45427153426451],[58.85146574262864,-50.76425069643965],[35.76411416989037,-26.12389176544505],],chief:[[[31.51763462688475,-53.23902078903739,50.74245871501626],[31.62962154411435,-53.13409206876722,50.74245871501626]],[[31.62962154411435,-53.13409206876722,50.74245871501626],[39.46870575018693,-45.78908164985478,50.74245871501626]],[[39.46870575018693,-45.78908164985478,50.74245871501626],[39.46870575018693,-45.78908164985478,40]],[[39.46870575018693,-45.78908164985478,40],[39.46870575018693,-45.78908164985478,0]],]},
+{name:'right',mat:'N-BK7',p:[-79.63967836112715,73.53458852594486,50.253037673363],size:[20.50607534672599,20.50607534672599,136.1595068549576],angles:[44.24636122351512,0,90],rho:0.9399999999999999,outline:[[-134.4867088424721,115.1492596847577],[-39.48209821445163,17.61190649940893],[-24.79264787978217,31.91991736713204],[-119.7972585078027,129.4572705524808],],chief:[[[-87.08932817370952,66.27838301445671,50.253037673363],[-86.98440352846188,66.3805830920833,50.253037673363]],[[-86.98440352846188,66.3805830920833,50.253037673363],[-79.63967836112715,73.53458852594486,50.253037673363]],[[-79.63967836112715,73.53458852594486,50.253037673363],[-79.63967836112715,73.53458852594486,40]],[[-79.63967836112715,73.53458852594486,40],[-79.63967836112717,73.53458852594484,0]],]},
+{name:'right',mat:'N-BK7',p:[57.38268956192769,187.5418142706621,45.29425514984177],size:[10.58851029968355,10.58851029968355,10.7999545247561],angles:[72.44009674154222,0,90],rho:0.9399999999999999,outline:[[50.63704886702985,184.1234486317692],[60.93374753105725,180.8650726008274],[64.12833025682554,190.9601799095551],[53.83163159279813,194.2185559404969],],chief:[[[55.76257975100234,182.4221527069502,45.29425514984177],[55.78539819904355,182.4942606162983,45.29425514984177]],[[55.78539819904355,182.4942606162983,45.29425514984177],[57.38268956192769,187.5418142706621,45.29425514984177]],[[57.38268956192769,187.5418142706621,45.29425514984177],[57.38268956192769,187.5418142706621,40]],[[57.38268956192769,187.5418142706621,40],[57.38268956192766,187.541814270662,0]],]},
+{name:'right',mat:'N-BK7',p:[-140.7326975808246,134.1052066200064,49.14215885096928],size:[18.28431770193856,18.28431770193856,31.927592433482],angles:[48.67055686097592,0,90],rho:0.9399999999999999,outline:[[-158.7576779350713,137.7824258594604],[-134.7824546464462,116.6978384350144],[-122.7077172265779,130.4279873805523],[-146.682940515203,151.5125748049983],],chief:[[[-146.8563144151864,127.1420596547693,49.14215885096928],[-146.7700662907588,127.2401321472374,49.14215885096928]],[[-146.7700662907588,127.2401321472374,49.14215885096928],[-140.7326975808246,134.1052066200064,49.14215885096928]],[[-140.7326975808246,134.1052066200064,49.14215885096928],[-140.7326975808246,134.1052066200064,40]],[[-140.7326975808246,134.1052066200064,40],[-140.7326975808246,134.1052066200064,0]],]},
+{name:'right',mat:'N-BK7',p:[47.02652102132561,6.068444759876002,51.47496219089953],size:[22.94992438179906,22.94992438179906,24.47699471647532],angles:[9.685054242610931,0,90],rho:0.9399999999999999,outline:[[33.65619707925867,16.20205283175028],[37.77401698462148,-7.926080738365721],[60.39684496339255,-4.065163311998274],[56.27902505802974,20.06297025811772],],chief:[[[35.55351540352028,4.110408065075367,51.47496219089953],[35.71510703194007,4.137986046692277,51.47496219089953]],[[35.71510703194007,4.137986046692277,51.47496219089953],[47.02652102132561,6.068444759876002,51.47496219089953]],[[47.02652102132561,6.068444759876002,51.47496219089953],[47.02652102132561,6.068444759876001,40]],[[47.02652102132561,6.068444759876001,40],[47.02652102132561,6.068444759875999,0]],]},
+{name:'right',mat:'N-BK7',p:[44.97043046285398,189.0254721380188,42.81939598193276],size:[5.638791963865515,5.638791963865515,13.12583126734425],angles:[70.33388740755618,0,90],rho:0.9399999999999999,outline:[[37.84149638484067,188.5792051450906],[50.20169468615595,184.1618592891545],[52.09936454086729,189.471739130947],[39.73916623955203,193.8890849868831],],chief:[[[44.0080407508218,186.3326045039669,42.81939598193276],[44.02159553549831,186.3705322171226,42.81939598193276]],[[44.02159553549831,186.3705322171226,42.81939598193276],[44.97043046285398,189.0254721380188,42.81939598193276]],[[44.97043046285398,189.0254721380188,42.81939598193276],[44.97043046285399,189.0254721380188,40]],[[44.97043046285399,189.0254721380188,40],[44.9704304628541,189.0254721380191,0]],]},
+];
+const lamps=[
+{id:1,p:[91.09831269827824,-111.9448472946672,50.65069932482947],angles:[46.39216776774265,0,0],d:[0.6897185303115075,0.7240775848933138,0],w:126.9746282244236,h:21.08403743894814,nm:638,power:0.001094537349683852},
+{id:1,p:[91.09831269827824,-111.9448472946672,50.65069932482947],angles:[46.39216776774265,0,0],d:[0.6897185303115075,0.7240775848933138,0],w:126.9746282244236,h:21.08403743894814,nm:525,power:0.001479949805988235},
+{id:1,p:[91.09831269827824,-111.9448472946672,50.65069932482947],angles:[46.39216776774265,0,0],d:[0.6897185303115075,0.7240775848933138,0],w:126.9746282244236,h:21.08403743894814,nm:460,power:0.00186561112236488},
+{id:2,p:[42.57671947007708,107.0403526047937,51.96728069032179],angles:[164.9498876410071,0,0],d:[-0.9656990870875525,0.2596637695140923,0],w:148.3293850577565,h:23.69033116247374,nm:638,power:0.001475292604455756},
+{id:2,p:[42.57671947007708,107.0403526047937,51.96728069032179],angles:[164.9498876410071,0,0],d:[-0.9656990870875525,0.2596637695140923,0],w:148.3293850577565,h:23.69033116247374,nm:525,power:0.001932800348579819},
+{id:2,p:[42.57671947007708,107.0403526047937,51.96728069032179],angles:[164.9498876410071,0,0],d:[-0.9656990870875525,0.2596637695140923,0],w:148.3293850577565,h:23.69033116247374,nm:460,power:0.002420553761091204},
+{id:3,p:[-81.42475168368688,-40.37816985065503,51.83508207673367],angles:[103.6317203035578,0,0],d:[-0.2356801777208428,0.9718306713772065,0],w:95.08891586517092,h:23.42863186618706,nm:638,power:0.0009397874418458011},
+{id:3,p:[-81.42475168368688,-40.37816985065503,51.83508207673367],angles:[103.6317203035578,0,0],d:[-0.2356801777208428,0.9718306713772065,0],w:95.08891586517092,h:23.42863186618706,nm:525,power:0.001231461240518607},
+{id:3,p:[-81.42475168368688,-40.37816985065503,51.83508207673367],angles:[103.6317203035578,0,0],d:[-0.2356801777208428,0.9718306713772065,0],w:95.08891586517092,h:23.42863186618706,nm:460,power:0.001542290265544969},
+{id:4,p:[-162.5352367011447,-62.50347403156212,52.35864987049354],angles:[107.0147043669131,0,0],d:[-0.2926171207780309,0.9562296903085447,0],w:66.51542350394321,h:24.46508239669129,nm:638,power:0.0006880865299595072},
+{id:4,p:[-162.5352367011447,-62.50347403156212,52.35864987049354],angles:[107.0147043669131,0,0],d:[-0.2926171207780309,0.9562296903085447,0],w:66.51542350394321,h:24.46508239669129,nm:525,power:0.0009019753938576644},
+{id:4,p:[-162.5352367011447,-62.50347403156212,52.35864987049354],angles:[107.0147043669131,0,0],d:[-0.2926171207780309,0.9562296903085447,0],w:66.51542350394321,h:24.46508239669129,nm:460,power:0.001129827430849024},
+{id:5,p:[-20.30478006247081,-131.4632112692062,52.30713477481186],angles:[165.3391297580674,0,0],d:[-0.967440829430933,0.253097296607428,0],w:174.0947563578511,h:24.36310353381123,nm:638,power:0.004396221745109886},
+{id:5,p:[-20.30478006247081,-131.4632112692062,52.30713477481186],angles:[165.3391297580674,0,0],d:[-0.967440829430933,0.253097296607428,0],w:174.0947563578511,h:24.36310353381123,nm:525,power:0.00106587869057194},
+{id:5,p:[-20.30478006247081,-131.4632112692062,52.30713477481186],angles:[165.3391297580674,0,0],d:[-0.967440829430933,0.253097296607428,0],w:174.0947563578511,h:24.36310353381123,nm:460,power:6.688173963927891e-05},
+{id:6,p:[130.8069185214545,15.93649031453679,52.15837314737291],angles:[104.8423796757124,0,0],d:[-0.2561608132957898,0.9666341798900138,0],w:137.4095905438474,h:24.06861623051373,nm:638,power:0.003600190872021268},
+{id:6,p:[130.8069185214545,15.93649031453679,52.15837314737291],angles:[104.8423796757124,0,0],d:[-0.2561608132957898,0.9666341798900138,0],w:137.4095905438474,h:24.06861623051373,nm:525,power:0.000898397416554817},
+{id:6,p:[130.8069185214545,15.93649031453679,52.15837314737291],angles:[104.8423796757124,0,0],d:[-0.2561608132957898,0.9666341798900138,0],w:137.4095905438474,h:24.06861623051373,nm:460,power:9.397345445326611e-05},
+{id:7,p:[31.51763462688475,-53.23902078903739,50.74245871501626],angles:[43.13631572760642,0,0],d:[0.7297290512380352,0.6837364344389122,0],w:33.35715889665058,h:21.26568357870565,nm:638,power:0.0003154460590249537},
+{id:7,p:[31.51763462688475,-53.23902078903739,50.74245871501626],angles:[43.13631572760642,0,0],d:[0.7297290512380352,0.6837364344389122,0],w:33.35715889665058,h:21.26568357870565,nm:525,power:0.0004110166544330997},
+{id:7,p:[31.51763462688475,-53.23902078903739,50.74245871501626],angles:[43.13631572760642,0,0],d:[0.7297290512380352,0.6837364344389122,0],w:33.35715889665058,h:21.26568357870565,nm:460,power:0.0005140424773742736},
+{id:8,p:[-87.08932817370952,66.27838301445671,50.253037673363],angles:[44.24636122351512,0,0],d:[0.716346257696492,0.6977449670791119,0],w:134.5090885900491,h:20.29682967992267,nm:638,power:0.003073436702198798},
+{id:8,p:[-87.08932817370952,66.27838301445671,50.253037673363],angles:[44.24636122351512,0,0],d:[0.716346257696492,0.6977449670791119,0],w:134.5090885900491,h:20.29682967992267,nm:525,power:0.0007670210226867777},
+{id:8,p:[-87.08932817370952,66.27838301445671,50.253037673363],angles:[44.24636122351512,0,0],d:[0.716346257696492,0.6977449670791119,0],w:134.5090885900491,h:20.29682967992267,nm:460,power:8.015630503197313e-05},
+{id:9,p:[55.76257975100234,182.4221527069502,45.29425514984177],angles:[72.44009674154222,0,0],d:[0.3017027547174189,0.9534020389090433,0],w:10.66904598506208,h:10.48046427621739,nm:638,power:5.850929485292991e-05},
+{id:9,p:[55.76257975100234,182.4221527069502,45.29425514984177],angles:[72.44009674154222,0,0],d:[0.3017027547174189,0.9534020389090433,0],w:10.66904598506208,h:10.48046427621739,nm:525,power:7.669262950539501e-05},
+{id:9,p:[55.76257975100234,182.4221527069502,45.29425514984177],angles:[72.44009674154222,0,0],d:[0.3017027547174189,0.9534020389090433,0],w:10.66904598506208,h:10.48046427621739,nm:460,power:9.594671238254997e-05},
+{id:10,p:[-146.8563144151864,127.1420596547693,49.14215885096928],angles:[48.67055686097592,0,0],d:[0.6603876402009847,0.75092487285332,0],w:31.54059131307616,h:18.09774303151062,nm:638,power:0.0004957728459578415},
+{id:10,p:[-146.8563144151864,127.1420596547693,49.14215885096928],angles:[48.67055686097592,0,0],d:[0.6603876402009847,0.75092487285332,0],w:31.54059131307616,h:18.09774303151062,nm:525,power:0.0001237584081780889},
+{id:10,p:[-146.8563144151864,127.1420596547693,49.14215885096928],angles:[48.67055686097592,0,0],d:[0.6603876402009847,0.75092487285332,0],w:31.54059131307616,h:18.09774303151062,nm:460,power:1.29383527417544e-05},
+{id:11,p:[35.55351540352028,4.110408065075367,51.47496219089953],angles:[9.685054242610931,0,0],d:[0.9857473864581706,0.16823225044826,0],w:24.18030387142714,h:22.71574147994397,nm:638,power:0.0006219562858255738},
+{id:11,p:[35.55351540352028,4.110408065075367,51.47496219089953],angles:[9.685054242610931,0,0],d:[0.9857473864581706,0.16823225044826,0],w:24.18030387142714,h:22.71574147994397,nm:525,power:0.000155221342518663},
+{id:11,p:[35.55351540352028,4.110408065075367,51.47496219089953],angles:[9.685054242610931,0,0],d:[0.9857473864581706,0.16823225044826,0],w:24.18030387142714,h:22.71574147994397,nm:460,power:1.623434765435337e-05},
+{id:12,p:[44.0080407508218,186.3326045039669,42.81939598193276],angles:[70.33388740755618,0,0],d:[0.3365383697203207,0.9416697540571157,0],w:12.96673028228553,h:5.581253270356683,nm:638,power:4.555706196847492e-05},
+{id:12,p:[44.0080407508218,186.3326045039669,42.81939598193276],angles:[70.33388740755618,0,0],d:[0.3365383697203207,0.9416697540571157,0],w:12.96673028228553,h:5.581253270356683,nm:525,power:5.972607900710369e-05},
+{id:12,p:[44.0080407508218,186.3326045039669,42.81939598193276],angles:[70.33388740755618,0,0],d:[0.3365383697203207,0.9416697540571157,0],w:12.96673028228553,h:5.581253270356683,nm:460,power:7.467324382901436e-05},
+];
+const mode='strokes',size=[600,450],res=[96,72],errors=[0.2729496260661509,0.2698153145023845],energy=[0.03382182303826139,0.03124677216770917,0.0001966810317485253,0.002377955527666111,4.143111169595053e-07,2.063427883106331e-14];
+
+const $=id=>document.getElementById(id);
+const fmt=(n,d=3)=>Number(n.toFixed(d)).toString();
+const vec=(v,d=3)=>v.map(n=>fmt(n,d)).join(' · ');
+const pct=n=>(100*n).toFixed(2)+'%';
+const mw=n=>Number((n*1000).toPrecision(5))+' mW';
+const [w,h]=size;
+const rail=mode==='rail';
+const labels={right:'Right-angle prism',mirror:'Plane mirror',hexagon:'Hexagonal prism',triangle:'Triangular prism',block:'Block'};
+const active=lamps.filter(l=>l.power>0).length;
+const sources=optics.map((p,i)=>lamps.filter(l=>l.id===i+1));
+const title=rail?'Fixed-source rail layout':(mode==='strokes'?'Stroke layout':'Panel layout');
+$('title').textContent=title;
+$('resolution').textContent=res.join(' × ')+' px';
+$('desc').textContent=!optics.length?'No optical components were placed.':
+    rail?'Each rail has a fixed light source. The solver adjusts the position and tilt of a stock optic and tunes the channel powers.':
+    'Each '+(mode==='strokes'?'oriented stroke':'rectangular region')+' uses a fitted optic and a dedicated source aperture. The dimensions are custom.';
+if(rail)$('baseline').hidden=false;
+$('metrics').innerHTML=[['Retraced XYZ error',pct(errors[1])],['Fitted XYZ error',pct(errors[0])],['Optics',optics.length],['Active channels',active]]
+ .map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+$('instruction').textContent='Detector '+fmt(w)+' × '+fmt(h)+' mm. '+(optics.length?'Select an optic on the plan or from the list.':'');
+const parts=$('select'),svg=$('bench');
+let zoom=false;
+const id=i=>'#'+String(i+1).padStart(2,'0');
+optics.forEach((o,i)=>parts.add(new Option(id(i)+' · '+o.mat,i)));
+if(!optics.length)document.querySelector('.tools').style.display='none';
+function inspect(i){
+    if(i<0){
+        $('readout').innerHTML='<h3>Empty layout</h3><p>No optic to select.</p>';
+        return;
+    }
+    const part=optics[i], group=sources[i], src=group[0];
+    const row=(k,v)=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>';
+    const mirror=part.name==='mirror';
+    $('readout').innerHTML='<h3>'+id(i)+' &nbsp; '+labels[part.name]+'</h3><table>'+
+        (mirror?row('Reflectance',pct(part.rho)):row('Glass',part.mat))+
+        row('X, Y, Z (mm)',vec(part.p))+row('Size (mm)',part.size.map(n=>fmt(n)).join(' × '))+
+        row('Yaw, pitch, roll (°)',vec(part.angles))+'</table>'+
+        (src?'<h3>Source aperture</h3><table>'+row('X, Y, Z (mm)',vec(src.p))+
+        row('W × H (mm)',fmt(src.w)+' × '+fmt(src.h))+row('Yaw, pitch, roll (°)',vec(src.angles))+
+        row('Direction',vec(src.d,5))+'</table><div class="channels">'+
+        group.map(l=>'<div><small>'+l.nm+' nm</small>'+mw(l.power)+'</div>').join('')+'</div>':'');
+}
+function plan(i){
+    const shown=zoom?[optics[i]]:optics;
+    const points=shown.flatMap(o=>o.outline);
+    const chief=i>=0&&$('rays').checked?optics[i].chief:[];
+    if(zoom&&!rail)points.push(...chief.flat());
+    if(!zoom)points.push([-w/2,-h/2],[w/2,h/2],...lamps.map(l=>l.p));
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+    const scale=Math.max(b-a,d-c,1),p=.06*scale;
+    svg.setAttribute('viewBox',[a-p,c-p,b-a+2*p,d-c+2*p].join(' '));
+    const tick=10**Math.floor(Math.log10(scale/5));
+    const step=[1,2,5,10].map(n=>n*tick).find(n=>n>=scale/10);
+    $('grid').textContent=fmt(step,5)+' mm grid';
+    let body='<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" fill="#0e1928" stroke="#647993"/>';
+    const line=(x,y,u,v)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+(x===0&&u===0||y===0&&v===0?'axis':'grid')+'"/>';
+    for(let k=Math.ceil(a/step);k<=b/step;k++)body+=line(k*step,c,k*step,d);
+    for(let k=Math.ceil(c/step);k<=d/step;k++)body+=line(a,k*step,b,k*step);
+    shown.forEach((o,n)=>{
+        const j=zoom?i:n;
+        body+='<polygon data-id="'+j+'" class="part '+(j===i?'selected':'')+'" points="'+o.outline.join(' ')+'"><title>'+id(j)+' · '+labels[o.name]+'</title></polygon>';
+    });
+    chief.forEach(([start,end])=>{
+        body+='<line x1="'+start[0]+'" y1="'+start[1]+'" x2="'+end[0]+'" y2="'+end[1]+'" stroke="#ffbf69" stroke-width="1.5" pointer-events="none"/>';
+        if(Math.abs(end[2])<1e-6)body+='<circle cx="'+end[0]+'" cy="'+end[1]+'" r="'+.009*scale+'" fill="none" stroke="#ffbf69" stroke-width="2" pointer-events="none"/>';
+    });
+    sources.forEach((group,j)=>{
+        if(!group.length||zoom&&i!==j)return;
+        const l=group[0],[x,y]=l.p,lit=group.some(s=>s.power>0);
+        const r=scale*(j===i?.007:.004);
+        if(i===j&&Math.hypot(l.d[0],l.d[1])>1e-8){
+            body+='<path d="M0 0 H6 M4 -1.2 L6 0 L4 1.2" transform="translate('+x+' '+y+') rotate('+Math.atan2(l.d[1],l.d[0])*180/Math.PI+') scale('+r+')" fill="none" pointer-events="none" stroke="'+(lit?'#ffbf69':'#9baec4')+'" stroke-width="2"/>';
+        }
+        body+='<circle class="lamp '+(lit?'':'off')+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+    });
+    svg.innerHTML=body;
+}
+function select(i){
+    const n=optics.length;
+    i=n?(i+n)%n:-1;
+    parts.selectedIndex=i;
+    plan(i);inspect(i);
+}
+svg.onclick=e=>{
+    const hit=e.target.closest('[data-id]');
+    if(hit)select(Number(hit.dataset.id));
+};
+parts.onchange=()=>select(parts.selectedIndex);
+$('rays').onchange=()=>plan(parts.selectedIndex);
+$('next').onclick=()=>select(parts.selectedIndex+1);
+$('back').onclick=()=>select(parts.selectedIndex-1);
+$('zoom').onclick=()=>{
+    zoom=!zoom;
+    $('zoom').textContent=zoom?'Show all':'Isolate';
+    plan(parts.selectedIndex);
+};
+select(0);
+const [input,detected,lost,escaped,cut,balance]=energy;
+const power=[['Input',input,'#edf4fe'],['Detector',detected,'#71e4d0'],['Absorbed',lost,'#ffc477'],['Escaped',escaped,'#75acff'],['Truncated',cut,'#d1a2fc']];
+$('flow').innerHTML=power.slice(1).map(([k,v,color])=>'<span title="'+k+'" style="background:'+color+';width:'+(input?100*v/input:0)+'%"></span>').join('');
+$('stats').innerHTML=power.map(([k,v,color])=>'<div><small style="color:'+color+'">'+k+'</small><b>'+mw(v)+'</b></div>').join('');
+$('closure').textContent='Balance residual '+balance.toExponential(2)+' W';
+</script>
+</body>
+</html>

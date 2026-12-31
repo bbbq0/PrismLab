@@ -1,0 +1,15 @@
+mode rail
+resolution 96 72
+optics 6
+active_spectral_channels 18
+relative_XYZ_L2_first_sweep 0.27557
+relative_XYZ_L2_fit 0.0938932
+relative_XYZ_L2_retrace 0.0994259
+input_W 0.00670534372673
+detector_W 0.00608780401744
+absorbed_W 7.86192696064e-05
+escaped_W 0.000538919612828
+truncated_W 8.26861864493e-10
+closure_error_W -1.74755006116e-15
+relative_XYZ_L2_neutral_pose_refit 1
+relative_XYZ_L2_neutral_pose_fixed_power 1.39094

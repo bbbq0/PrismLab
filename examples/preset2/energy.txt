@@ -1,0 +1,8 @@
+input_W 0.018
+detector_W 0.0082087489246
+absorbed_W 0.00255937674238
+escaped_W 0.00723185784967
+truncated_W 1.64833465404e-08
+closure_error_W -1.06124903545e-16
+aperture_samples_per_wavelength 800
+spectral_step_nm 2
